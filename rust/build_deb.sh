@@ -28,5 +28,11 @@ EOF
 
 dpkg-buildpackage -b -rfakeroot -us -uc
 popd
+
+OUTDIR="${SCRIPT_DIR}/target/deb/"
+if [ -d "$OUTDIR" ]; then
+    cp co2ampel-backend*.* "$OUTDIR"
+fi
 lintian --suppress-tags possible-gpl-code-linked-with-openssl co2ampel-backend_*.changes
+
 popd

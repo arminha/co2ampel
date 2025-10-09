@@ -1,0 +1,12 @@
+target/
+
+# IntelliJ
+/.idea/
+/*.iml
+
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+/.git/
+/.github/
