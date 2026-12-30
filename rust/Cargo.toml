@@ -4,16 +4,16 @@ version = "0.5.0"
 edition = "2021"
 
 [dependencies]
-anyhow = "1.0.98"
-axum = "0.8.4"
-base64 = "0.22.1"
+anyhow = "1.0.105"
+axum = "0.8.9"
+base64 = "0.23.1"
 dotenvy = "0.15.7"
-headers = "0.4.1"
-jiff = { version = "0.2.15", features = ["serde"] }
-minijinja = "2.11.0"
-serde = { version = "1.0.219", features = ["derive"] }
-sha2 = "0.10.9"
-sqlx = { version = "0.8.6", features = ["runtime-tokio", "sqlite"] }
-tokio = { version = "1.46.1", features = ["rt-multi-thread", "macros"] }
-tracing = "0.1.41"
-tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+headers = "0.4.2"
+jiff = { version = "1.1.1", features = ["serde"] }
+minijinja = { version = "3.1.0", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }

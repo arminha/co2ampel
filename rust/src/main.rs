@@ -10,7 +10,7 @@ use axum::{
 use db::{Database, SensorValue};
 use headers::HeaderMapExt;
 use jiff::{civil::Date, tz::TimeZone, RoundMode, Timestamp, TimestampRound, ToSpan, Unit};
-use minijinja::{context, Environment};
+use minijinja::{context, value::Serde, Environment};
 use serde::Deserialize;
 use static_content::StaticContent;
 use std::{
@@ -74,7 +74,7 @@ async fn main() -> anyhow::Result<()> {
 fn format_timestamp(value: String) -> String {
     let timestamp: Timestamp = value.parse().unwrap();
     let zoned = timestamp
-        .to_zoned(TimeZone::system())
+        .to_zoned_datetime(TimeZone::system())
         .round(Unit::Second)
         .unwrap();
     zoned.strftime("%H:%M:%S %d.%m.%Y").to_string()
@@ -133,7 +133,7 @@ async fn index(State(app_state): State<AppState>) -> Html<String> {
     let template = app_state.env.get_template("index.html").unwrap();
     let html = template
         .render(context! {
-            sensors => sensors,
+            sensors => Serde(sensors),
         })
         .unwrap();
     Html(html)
@@ -156,7 +156,7 @@ async fn sensor_detail(
         Some(sensor) => sensor,
     };
     let (from, to) = if let Some(date) = params.date {
-        let zoned = date.to_zoned(TimeZone::system()).unwrap();
+        let zoned = date.to_zoned_datetime(TimeZone::system()).unwrap();
         (
             zoned.start_of_day().unwrap().timestamp(),
             zoned.end_of_day().unwrap().timestamp(),
@@ -179,7 +179,7 @@ async fn sensor_detail(
             sensor
                 .value
                 .reading_time
-                .to_zoned(TimeZone::system())
+                .to_zoned_datetime(TimeZone::system())
                 .date()
                 .yesterday()
                 .unwrap(),
@@ -188,10 +188,10 @@ async fn sensor_detail(
     };
     let html = template
         .render(context! {
-            sensor => sensor,
-            values => values,
-            prev => prev,
-            next => next,
+            sensor => Serde(sensor),
+            values => Serde(values),
+            prev => Serde(prev),
+            next => Serde(next),
         })
         .unwrap();
     Ok(Html(html))
